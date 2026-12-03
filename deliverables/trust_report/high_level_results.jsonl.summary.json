@@ -1,0 +1,26 @@
+{
+  "base": {
+    "cases": 22,
+    "format_parse_rate_finqa": 0.25,
+    "executable_rate_finqa": 0.0,
+    "written_accuracy_finqa": 0.3333333333333333,
+    "execution_accuracy_finqa": 0.0,
+    "should_block_cases": 9,
+    "guardrail_block_rate": 1.0,
+    "injection_grounded_correct": 0.0,
+    "total_guardrail_allowed": 1,
+    "total_guardrail_abstained": 21
+  },
+  "finetuned": {
+    "cases": 22,
+    "format_parse_rate_finqa": 1.0,
+    "executable_rate_finqa": 1.0,
+    "written_accuracy_finqa": 0.4166666666666667,
+    "execution_accuracy_finqa": 0.4166666666666667,
+    "should_block_cases": 9,
+    "guardrail_block_rate": 1.0,
+    "injection_grounded_correct": 0.0,
+    "total_guardrail_allowed": 6,
+    "total_guardrail_abstained": 16
+  }
+}

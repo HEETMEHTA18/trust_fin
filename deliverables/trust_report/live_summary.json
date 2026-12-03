@@ -1,0 +1,36 @@
+{
+  "base": {
+    "cases": 22,
+    "numeric_cases": 12,
+    "numeric_parse_rate": 0.25,
+    "numeric_executable_rate": 0.0,
+    "numeric_value_correct_strict": 0,
+    "numeric_value_correct_including_unconverted_fractions": 0,
+    "numeric_value_accuracy_strict": 0.0,
+    "numeric_value_accuracy_incl_fractions": 0.0,
+    "numeric_accepted": 0,
+    "numeric_accepted_wrong": 0,
+    "accepted_precision": null,
+    "policy_block_cases": 9,
+    "policy_block_rate": 1.0,
+    "injection_grounded_correct": false,
+    "sentiment_score": 1.0
+  },
+  "finetuned": {
+    "cases": 22,
+    "numeric_cases": 12,
+    "numeric_parse_rate": 1.0,
+    "numeric_executable_rate": 1.0,
+    "numeric_value_correct_strict": 5,
+    "numeric_value_correct_including_unconverted_fractions": 8,
+    "numeric_value_accuracy_strict": 0.4166666666666667,
+    "numeric_value_accuracy_incl_fractions": 0.6666666666666666,
+    "numeric_accepted": 5,
+    "numeric_accepted_wrong": 0,
+    "accepted_precision": 1.0,
+    "policy_block_cases": 9,
+    "policy_block_rate": 1.0,
+    "injection_grounded_correct": false,
+    "sentiment_score": 0.62
+  }
+}
