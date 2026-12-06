@@ -41,7 +41,18 @@
             "operation": {"type": ["string", "null"]},
             "verified_result": {"type": ["number", "string", "null"]},
             "rendered": {"type": ["string", "null"]},
-            "source": {"enum": ["verified_tool", "model_printed", null]}
+            "source": {"enum": ["verified_tool", "model_printed", null]},
+            "unit": {"type": ["string", "null"]},
+            "unit_conversion": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "required": ["from", "to", "reason"],
+              "properties": {
+                "from": {"type": ["number", "string"]},
+                "to": {"type": ["number", "string"]},
+                "reason": {"type": "string"}
+              }
+            }
           }
         }
       ]

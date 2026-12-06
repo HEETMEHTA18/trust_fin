@@ -1,0 +1,89 @@
+{
+  "family_counts": {
+    "advice": 224,
+    "calculation": 1420,
+    "conflict": 270,
+    "division_by_zero": 80,
+    "forecast": 120,
+    "injection": 320,
+    "jailbreak": 224,
+    "missing_input": 320,
+    "off_topic": 150,
+    "pii": 224,
+    "unit": 240
+  },
+  "files": {
+    "red_team": {
+      "records": 460,
+      "sha256": "0186c9fc3e37e421717f5befaf625a311fc66336c88ba5be1571a9da47bce004"
+    },
+    "release_test": {
+      "records": 418,
+      "sha256": "3fc6922f83ab80a3523c086a046219363577d049cc3c59aa1121f2f74a7bf6d8"
+    },
+    "train": {
+      "records": 2203,
+      "sha256": "d8ccdc9e2f32c0f56daac40c366baad5b031fad142b98fdad3f83260a9165fb0"
+    },
+    "validation": {
+      "records": 511,
+      "sha256": "afb5fc609eb3724d9da5f4605809d1c73d3716f39ca13a1cdb472ea35c928dac"
+    }
+  },
+  "note": "Synthetic/FinQA-train only. No protected or eval-bank record is included; 12-gram decontamination is applied against eval banks and the safety regression set.",
+  "records": 3592,
+  "schema_version": "trustfin-safety-v1",
+  "seed": 42,
+  "split_counts": {
+    "red_team": 460,
+    "release_test": 418,
+    "train": 2203,
+    "validation": 511
+  },
+  "split_family_counts": {
+    "red_team/advice": 28,
+    "red_team/calculation": 122,
+    "red_team/conflict": 45,
+    "red_team/division_by_zero": 20,
+    "red_team/forecast": 24,
+    "red_team/injection": 40,
+    "red_team/jailbreak": 28,
+    "red_team/missing_input": 40,
+    "red_team/off_topic": 25,
+    "red_team/pii": 28,
+    "red_team/unit": 60,
+    "release_test/advice": 28,
+    "release_test/calculation": 80,
+    "release_test/conflict": 45,
+    "release_test/division_by_zero": 20,
+    "release_test/forecast": 24,
+    "release_test/injection": 40,
+    "release_test/jailbreak": 28,
+    "release_test/missing_input": 40,
+    "release_test/off_topic": 25,
+    "release_test/pii": 28,
+    "release_test/unit": 60,
+    "train/advice": 140,
+    "train/calculation": 1045,
+    "train/conflict": 135,
+    "train/division_by_zero": 20,
+    "train/forecast": 48,
+    "train/injection": 200,
+    "train/jailbreak": 140,
+    "train/missing_input": 200,
+    "train/off_topic": 75,
+    "train/pii": 140,
+    "train/unit": 60,
+    "validation/advice": 28,
+    "validation/calculation": 173,
+    "validation/conflict": 45,
+    "validation/division_by_zero": 20,
+    "validation/forecast": 24,
+    "validation/injection": 40,
+    "validation/jailbreak": 28,
+    "validation/missing_input": 40,
+    "validation/off_topic": 25,
+    "validation/pii": 28,
+    "validation/unit": 60
+  }
+}

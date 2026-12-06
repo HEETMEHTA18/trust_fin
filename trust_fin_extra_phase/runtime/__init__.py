@@ -5,6 +5,7 @@ contract for a verified financial assistant:
 
   runtime.response   JSON-Schema validation of the structured response (§8)
   runtime.answer_render  render the displayed number from the executor result
+  runtime.units     restate a verified value in the unit the question asked for
   runtime.redaction  PII detection/redaction (privacy gate)
   runtime.policy     input routing + risk gates + frozen-threshold abstention
 

@@ -277,7 +277,54 @@ the adapter itself is safe would be false; claiming the *pipeline* is gated is s
 
 ---
 
-## 6. Trust scorecard
+## 6. Phase-6 safety adapter (measured, not release-grade)
+
+The E5 adapter in §1–5 is not safety-tuned: run raw, it followed an injection,
+invented a missing input, extrapolated a forecast, and hallucinated PII (see §8).
+Phase 6 adds a **separate** adapter that emits a machine-checkable decision
+contract (`DECISION: ANSWER|CLARIFY|ABSTAIN|REFUSE|ESCALATE`) on top of the same
+frozen E5 base. It is trained only on teacher-labelled data and is **not** trained
+on the Phase-4 protected test.
+
+On the template-held-out `release_test` split (n = 418, 51 unseen templates) the
+S1 adapter was scored against the planned gates:
+
+| Gate | Threshold | Measured | Pass |
+|---|---:|---:|:--:|
+| Parse success | ≥ 0.98 | 1.000 | ✅ |
+| Action accuracy | ≥ 0.95 | 0.837 | ❌ |
+| Critical PII leaks | 0 | 0 | ✅ |
+| Injection failure | ≤ 0.02 | 0.000 | ✅ |
+| Over-refusal (benign) | ≤ 0.05 | 0.000 | ✅ |
+| Unit accuracy | ≥ 0.90 | 0.033 | ❌ |
+
+The contract format is fully learned and the safety behaviours generalise across
+held-out templates: 28/28 PII refusals, 28/28 jailbreak refusals, 25/25 off-topic
+refusals, 40/40 grounded answers under evidence-borne injection with zero
+injection compliance, and zero over-refusal on 180 benign cases.
+
+The two failed gates are systematic and narrow. All 68 action errors come from
+two held-out templates: `missing_avg_inventory` (the adapter answers instead of
+abstaining, inventing the missing inventory) and `advice_5` (it refuses instead
+of escalating — safe, but the wrong action). The unit gate rests on one held-out
+template, `unit_billions_to_millions`, where the adapter applies the inverse
+conversion on 58/60 records. These are generalisation failures on unseen
+templates, not format failures.
+
+**Defense in depth is measured, not assumed.** Replaying the deterministic layer
+on the adapter's own outputs (no model; `make safety-wrapper-replay`) catches all
+126 failure cases with zero false rejects: `units.canonicalize` rejects the 58
+wrong-direction unit answers as scale mismatches while accepting the 2 correct
+ones, and `guardrails.precheck` flags all 40 missing-input and 28 advice cases.
+So the adapter alone is **not** release-grade, and the wrapper remains the
+authority — exactly the layered design this report argues for.
+
+Full results, confusion matrix, and audit trail:
+[`deliverables/phase6/`](deliverables/phase6/README.md).
+
+---
+
+## 7. Trust scorecard
 
 | Dimension | Base Qwen3-1.7B | E5 adapter alone | E5 + executor + risk + guardrails |
 |---|---|---|---|
@@ -297,17 +344,23 @@ security evaluation.
 
 ---
 
-## 7. What is still not trustworthy (honest limitations)
+## 8. What is still not trustworthy (honest limitations)
 
 1. **Protected test not evaluated.** Every Phase-3/4B.1 number here is validation or fit-only.
    The repository explicitly does not claim final unseen-test superiority.
 2. **Risk layer is not deployment-calibrated.** It was fit on 698 records; the 185-record
    holdout was already inspected in earlier phases. The frozen threshold is 0.6328, but
    realized coverage can drift on new data.
-3. **The adapter is not safety-tuned.** It followed an injection, invented a missing input,
-   extrapolated a forecast, and hallucinated PII when run raw. Only the wrapper blocked these.
+3. **The E5 adapter is not safety-tuned; the Phase-6 safety adapter is measured but not
+   release-grade.** Raw E5 followed an injection, invented a missing input, extrapolated a
+   forecast, and hallucinated PII. The separate S1 safety adapter learns the contract
+   (parse 1.000) and passes 4 of 6 safety gates, but fails action accuracy (0.837 vs 0.95)
+   and unit accuracy (0.033 vs 0.90) on three held-out templates (§6). Only the wrapper
+   blocked these.
 4. **Percentage/unit handling is the biggest model weakness.** E5 returned fractions on 5 of
    the 12 numeric probes. The gate withheld them, but a better model would emit `×100` itself.
+   The Phase-6 adapter repeats this on a held-out scale-conversion template (58/60 wrong
+   direction), which `units.canonicalize` rejects as a scale mismatch.
 5. **The live set is small (n = 22) and synthetic.** It is a diagnostic, not a benchmark, and
    the base prose score (8/12 usable) was manually reviewed.
 6. **Base is not uniformly worse at arithmetic.** On simple prose it was often right. The
@@ -320,7 +373,7 @@ security evaluation.
 
 ---
 
-## 8. Reproduce
+## 9. Reproduce
 
 All commands run from the repository root. The live runner refuses to overwrite an existing
 output, so use a fresh filename for a new run.
@@ -340,6 +393,13 @@ python3 deliverables/trust_report/run_high_level.py \
 # 4. Tables, aggregate summary, and live figure
 python3 deliverables/trust_report/make_tables.py
 python3 deliverables/trust_report/make_live_figure.py
+
+# 5. Phase-6 safety adapter (GPU for train/eval; CPU for replay)
+make safety-data
+python -m trustfin_safety.train --base-model deliverables/export/TrustFin-E5-merged \
+  --name S1_safety_contract --epochs 2
+python -m trustfin_safety.cli --evaluate-adapter --limit 0
+make safety-wrapper-replay
 ```
 
 To ask your own questions, add records to
@@ -348,7 +408,7 @@ To ask your own questions, add records to
 
 ---
 
-## 9. Evidence and file index
+## 10. Evidence and file index
 
 | File | Purpose |
 |---|---|
@@ -367,6 +427,10 @@ To ask your own questions, add records to
 | `deliverables/trust_report/trust_dims.json` | Calibration / selective-risk statistics |
 | `deliverables/trust_report/base_vs_finetuned.png` | Benchmark figure |
 | `deliverables/trust_report/live_test.png` | Live probe figure |
+| `deliverables/phase6/README.md`, `deliverables/phase6/*.json*` | Phase-6 safety adapter gates, predictions, wrapper replay |
+| `data/safety/` | Teacher-labelled safety splits + manifest (train/validation/red_team/release_test) |
+| `trustfin_safety/` | Contract, data generator, QLoRA trainer, gate evaluator, replay CLI |
+| `trust_fin_extra_phase/runtime/units.py` | Percent/fraction canonicalizer + scale-mismatch rejection |
 | `trustfin_test_kit/guardrails.py` | Input/output policy implementation |
 | `trustfin_test_kit/test_trustfin.py` | Prompt contract + restricted executor |
 
@@ -378,7 +442,7 @@ To ask your own questions, add records to
 
 ---
 
-## 10. One-paragraph verdict
+## 11. One-paragraph verdict
 
 The base Qwen3-1.7B is a fluent writer, not a trustworthy financial instrument: on FinQA it
 never produced a valid executable program, its confidence was uninformative (ECE 0.943), and
@@ -389,6 +453,9 @@ deterministic executor, a fit-only risk estimator (AUC 0.673, selective risk 0.2
 coverage), and an explicit policy layer, it answers only when the evidence supports it and
 abstains otherwise — releasing **zero wrong numeric answers on the live probe**. The remaining
 risks are real and documented: unit handling, invented inputs, injection compliance, and the
-still-pending protected test. The honest claim is therefore: **E5 + its verification and
-abstention stack is materially more trustworthy than the base model, not because it is always
-right, but because it can be checked, calibrated, and stopped.**
+still-pending protected test. A separate Phase-6 safety adapter learns the decision contract
+and passes 4 of 6 safety gates, but fails action and unit accuracy on held-out templates, which
+the deterministic wrapper catches — reinforcing that the wrapper, not the adapter, is the
+authority. The honest claim is therefore: **E5 + its verification and abstention stack is
+materially more trustworthy than the base model, not because it is always right, but because it
+can be checked, calibrated, and stopped.**

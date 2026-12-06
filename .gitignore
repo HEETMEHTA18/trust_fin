@@ -8,6 +8,8 @@ artifacts/*/eval/
 
 # --- Trained LoRA adapters & archives (kept out of git; shared via deliverables) ---
 artifacts/phase3/checkpoints/
+artifacts/phase6/checkpoints/
+artifacts/phase6/metrics/*_smoke_training.json
 artifacts/**/*.tar.gz
 artifacts/*.tar.gz
 *.safetensors

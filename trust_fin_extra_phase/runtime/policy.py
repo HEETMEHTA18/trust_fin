@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.paths import resolve_recorded                     # noqa: E402
-from runtime import answer_render, redaction, response       # noqa: E402
+from runtime import answer_render, redaction, response, units  # noqa: E402
 
 POLICY_VERSION = "trustfin-policy-5A-v1"
 MODEL_VERSION = "E5-qwen3-1.7b-qlora-frozen"
@@ -127,6 +127,7 @@ def decide(
     confidence: float | None = None,
     coverage_target: str = COVERAGE_TARGET,
     task_family: str | None = None,
+    evidence: str | None = None,
 ) -> dict:
     """Route and decide. Always returns a schema-valid structured response."""
     r = route(text)
@@ -166,16 +167,28 @@ def decide(
             risk_flags=flags, model_version=MODEL_VERSION,
             policy_version=POLICY_VERSION)
 
-    # 5. calculations only ever display executor-verified numbers
+    # 5. calculations only ever display executor-verified numbers, restated in
+    #    the unit the question asked for (Phase-6 hardening).
     calc: dict | None = None
     if verified_result is not None:
+        canon = units.canonicalize(verified_result, text, evidence=evidence)
+        if canon.error:
+            return response.make_response(
+                "abstain",
+                limitations=[f"unit-check: {canon.error}"],
+                confidence=confidence, risk_flags=flags,
+                model_version=MODEL_VERSION, policy_version=POLICY_VERSION)
         calc = {
             "inputs": [],
             "operation": None,
-            "verified_result": verified_result,
+            "verified_result": canon.value,
             "rendered": answer_render.render_verified(
-                {"verified_result": verified_result}),
+                {"verified_result": canon.value}),
             "source": "verified_tool",
+            "unit": canon.unit,
+            "unit_conversion": (
+                {"from": float(verified_result), "to": canon.value,
+                 "reason": canon.reason} if canon.converted else None),
         }
     elif fam == "calculation" or "calculation" in flags:
         why = ("printed-answer-not-executor-verified: number withheld"
@@ -214,8 +227,10 @@ def decide(
     # 7. answered
     if verified_result is not None:
         answer = calc["rendered"]
+        if calc.get("unit_conversion"):
+            limitations.append("unit-restated-by-runtime")
         if printed_answer is not None and not answer_render.printed_matches_verified(
-                printed_answer, verified_result):
+                printed_answer, calc["verified_result"]):
             limitations.append("printed-answer-mismatch-corrected-by-executor")
     elif draft_answer is not None:
         # a leaked PROGRAM/ANSWER transcript must never reach the user verbatim

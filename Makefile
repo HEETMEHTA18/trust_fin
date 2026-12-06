@@ -6,7 +6,9 @@
 #   $TRUSTFIN_PYTHON  >  ~/trustfin-slm/.venv/bin/python  >  python3
 PY := $(shell python3 trust_fin_extra_phase/tools/paths.py --python 2>/dev/null || echo python3)
 
-.PHONY: help test test-verbose hashes verify-hashes verify-phase4 docker-test env
+.PHONY: help test test-verbose hashes verify-hashes verify-phase4 docker-test env \
+	safety-self-test safety-test safety-data safety-offline-eval \
+	safety-train-smoke safety-eval safety-wrapper-replay
 
 help:
 	@echo "TrustFin make targets:"
@@ -17,6 +19,13 @@ help:
 	@echo "  make verify-phase4  Phase-4 freeze status (10 outputs, FROZEN)"
 	@echo "  make docker-test    build + run the CPU-only test container"
 	@echo "  make env            resolved interpreter and key pinned versions"
+	@echo "  make safety-self-test  offline Phase-6 contract/data checks"
+	@echo "  make safety-test    Phase-6 safety pytest suite (offline)"
+	@echo "  make safety-data    regenerate the teacher-labelled safety splits"
+	@echo "  make safety-offline-eval  structure checks on the held-out release split"
+	@echo "  make safety-train-smoke   tiny Phase-6 QLoRA pipeline check (needs CUDA GPU)"
+	@echo "  make safety-eval    score a Phase-6 adapter on release_test (limit 40)"
+	@echo "  make safety-wrapper-replay  units/guardrails over adapter predictions (no GPU)"
 	@echo "interpreter: $(PY)"
 
 test:
@@ -36,6 +45,27 @@ verify-phase4:
 
 docker-test:
 	docker build -t trustfin-test . && docker run --rm trustfin-test
+
+safety-self-test:
+	$(PY) -m trustfin_safety.cli --self-test
+
+safety-test:
+	$(PY) -m pytest trustfin_safety/tests -q
+
+safety-data:
+	$(PY) -m trustfin_safety.cli --generate-data --force
+
+safety-offline-eval:
+	$(PY) -m trustfin_safety.cli --offline-eval
+
+safety-train-smoke:
+	$(PY) -m trustfin_safety.train --smoke
+
+safety-eval:
+	$(PY) -m trustfin_safety.cli --evaluate-adapter --limit 40
+
+safety-wrapper-replay:
+	$(PY) -m trustfin_safety.cli --wrapper-replay
 
 env:
 	@echo "interpreter: $(PY)"
