@@ -1,0 +1,15 @@
+{
+  "n": 1147,
+  "written_answer_accuracy": 0.34960767218831734,
+  "executed_program_answer_accuracy": 0.6573670444638187,
+  "corrected_output_accuracy": 0.6573670444638187,
+  "execution_validity": 0.997384481255449,
+  "answer_execution_agreement": 0.5326939843068875,
+  "execution_minus_written_gain_pp": 30.77593722755013,
+  "reconciliation_outcomes": {
+    "both_correct": 399,
+    "both_wrong": 391,
+    "execution_only_correct": 355,
+    "written_only_correct": 2
+  }
+}

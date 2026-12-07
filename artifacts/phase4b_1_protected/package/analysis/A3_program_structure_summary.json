@@ -1,0 +1,20 @@
+{
+  "n": 1147,
+  "structural_valid_n": 1144,
+  "program_executable_n": 1144,
+  "issue_counts": {
+    "unsupported_operand_token": 2,
+    "arithmetic_arity": 1,
+    "invalid_forward_reference": 1
+  },
+  "step_count_distribution": {
+    "1": 683,
+    "2": 392,
+    "3": 44,
+    "4": 7,
+    "5": 18,
+    "6": 2,
+    "7": 1
+  },
+  "mismatch_structural_to_official": 0
+}

@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "package_sha256": "e1b37764c8ace8117677e541e2781d9c3895b34d4d825b2df702e0ce9e5f4a97",
+    "questions": "/home/heet18/Downloads/Research Papers/artifacts/phase4b_1_protected/package/questions/questions.jsonl",
+    "questions_sha256": "4317784db9b415a2fff30a98e711dd3805829da89fdd94909cbdf7065091e7a1"
+  },
+  "model_sha256": "1415ed044d15f978da1d4200b9d36637622b78adfb74902ca90b57ec37204301",
+  "freeze_manifest": "/home/heet18/Downloads/Research Papers/artifacts/phase4b_1/manifests/phase4b1_fit_only_freeze.json",
+  "sklearn_version": "1.8.0",
+  "git_commit": "ad47f9c4c9413e0be37ea8240b61fa60d1dfdf1d",
+  "python": "3.12.3",
+  "generated_utc": "2026-12-07T13:57:33.510987+00:00"
+}

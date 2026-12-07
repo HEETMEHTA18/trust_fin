@@ -1,0 +1,41 @@
+experiment,record_id,source_id,dataset,task,shot_mode,prompt_variant,raw_output,prompt_tokens,generated_tokens,latency_seconds,tokens_per_second,mean_logprob,confidence,pred_program,pred_answer,parse_success,gold_program,gold_answer,program_correct,answer_correct,program_executable,executed_answer,execution_correct
+E5_test,finqa::V/2008/page_17.pdf-1,V/2008/page_17.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(637, 5.0)
+ANSWER: 127.4",914,23,3.575396370999897,6.43285320378837,-0.008412718772888184,0.9916225691206446,"divide(637, 5.0)",127.4,True,"divide(637, const_5)",127.4,False,True,True,127.4,True
+E5_test,finqa::C/2017/page_328.pdf-1,C/2017/page_328.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(193.5, const_100), divide(#0, const_100)
+ANSWER: 0.935",497,36,1.4744594839999081,24.415726841363817,-0.01024711038917303,0.9898052123749359,"subtract(193.5, const_100), divide(#0, const_100)",0.935,True,"subtract(193.5, const_100), divide(#0, const_100)",0.935,True,True,True,0.935,True
+E5_test,finqa::DVN/2007/page_58.pdf-2,DVN/2007/page_58.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(60, 243)
+ANSWER: 0.24694",1024,24,1.1179958689999694,21.466984508151754,-0.008901492692530155,0.9911380083007225,"divide(60, 243)",0.24694,True,"divide(60, 243), multiply(#0, const_100)",24.69136,False,False,True,0.24691,False
+E5_test,finqa::ETR/2011/page_341.pdf-3,ETR/2011/page_341.pdf-3,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(555.3, 536.7)
+ANSWER: 18.6",671,26,1.2622522309998203,20.598101838493562,-0.0002389919536653906,0.9997610366026366,"subtract(555.3, 536.7)",18.6,True,"add(18.9, 0.3)",19.2,False,False,True,18.6,False
+E5_test,finqa::ETR/2004/page_213.pdf-2,ETR/2004/page_213.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(59.1, 98.0)
+ANSWER: 0.60316",754,27,1.242894250000063,21.723489347543953,-0.018535980954766273,0.9816347538006839,"divide(59.1, 98.0)",0.60316,True,"divide(59.1, 98.0)",0.60306,True,True,True,0.60306,True
+E5_test,finqa::PM/2017/page_38.pdf-1,PM/2017/page_38.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(11503, 10815)
+ANSWER: 688.0",1024,27,1.2989292590000332,20.786351383589327,-0.004659339785575867,0.9953514980990469,"subtract(11503, 10815)",688.0,True,"subtract(11503, 10815)",688.0,True,True,True,688.0,True
+E5_test,finqa::JPM/2008/page_85.pdf-3,JPM/2008/page_85.pdf-3,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(136104, 184720)
+ANSWER: 0.73871",1024,31,1.44811973700007,21.407069600625505,-0.18529561161994934,0.8308586360783863,"divide(136104, 184720)",0.73871,True,"divide(136104, 1244659)",0.10935,False,False,True,0.73681,False
+E5_test,finqa::PNC/2013/page_207.pdf-1,PNC/2013/page_207.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(36197, 1189)
+ANSWER: 30.49231",912,29,1.3640754689999994,21.25982077902173,-0.35580843687057495,0.7006068178157051,"divide(36197, 1189)",30.49231,True,"divide(36197, 1189)",30.44323,True,False,True,30.44323,True
+E5_test,finqa::CME/2017/page_97.pdf-5,CME/2017/page_97.pdf-5,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(339235, 338240)
+ANSWER: 995.0",937,29,1.3461847239996132,21.542363007833636,-0.006341811269521713,0.9936782555731156,"subtract(339235, 338240)",995.0,True,"subtract(339235, 338240)",995.0,True,True,True,995.0,True
+E5_test,finqa::PNC/2013/page_62.pdf-2,PNC/2013/page_62.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: add(1356, 2220)
+ANSWER: 3576.0",1024,26,1.2599742370002787,20.635342562162442,-0.01973060891032219,0.9804627656659253,"add(1356, 2220)",3576.0,True,"add(1356, 2220)",3576.0,True,True,True,3576.0,True
+E5_test,finqa::AAPL/2004/page_36.pdf-2,AAPL/2004/page_36.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(2259, 1708), divide(#0, 1708)
+ANSWER: 0.31875",1024,37,1.708276031999958,21.659263085651553,-0.21775659918785095,0.8043211902738496,"subtract(2259, 1708), divide(#0, 1708)",0.31875,True,"subtract(27.5, 27.3)",0.2,False,False,True,0.3226,False
+E5_test,finqa::PKG/2009/page_65.pdf-4,PKG/2009/page_65.pdf-4,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(25048, 44572)
+ANSWER: 0.56281",785,29,1.3276497680003558,21.843110057314625,-0.1562657207250595,0.855331880764396,"divide(25048, 44572)",0.56281,True,"divide(25048, 44572)",0.56197,True,False,True,0.56197,True
+E5_test,finqa::LMT/2013/page_74.pdf-4,LMT/2013/page_74.pdf-4,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(326.5, 328.4)
+ANSWER: -1.9",1024,25,1.2094582499998978,20.670411731865993,-0.003502944950014353,0.99650318320403,"subtract(326.5, 328.4)",-1.9,True,"subtract(326.5, 328.4)",-1.9,True,True,True,-1.9,True
+E5_test,finqa::STT/2011/page_83.pdf-1,STT/2011/page_83.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(303, 189)
+ANSWER: 114.0",1024,23,1.142003709999699,20.140039650139197,-0.00474501121789217,0.9952662285631804,"subtract(303, 189)",114.0,True,"subtract(303, 189)",114.0,True,True,True,114.0,True
+E5_test,finqa::MRO/2007/page_149.pdf-2,MRO/2007/page_149.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: add(1654, 1727), add(#0, 1030)
+ANSWER: 4411.0",705,36,1.5613009240000792,23.057694674110223,-0.09519533812999725,0.9091953166080774,"add(1654, 1727), add(#0, 1030)",4411.0,True,"subtract(1654, 1251), add(#0, 1654)",2057.0,False,False,True,4411.0,False
+E5_test,finqa::AOS/2004/page_11.pdf-2,AOS/2004/page_11.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(177.3, 521.3)
+ANSWER: 0.3403",1024,28,1.3276099250001607,21.09053229622143,-0.1367306262254715,0.8722051436820921,"divide(177.3, 521.3)",0.3403,True,"divide(177.3, 521.3)",0.34011,True,True,True,0.34011,True
+E5_test,finqa::C/2010/page_223.pdf-3,C/2010/page_223.pdf-3,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(469, 77), divide(#0, 77)
+ANSWER: 5.07795",767,32,1.413624160999916,22.636851351893313,-0.14983825385570526,0.8608472038810568,"subtract(469, 77), divide(#0, 77)",5.07795,True,"subtract(920, 95), subtract(469, 77), subtract(#1, #0), divide(#2, #0)",-0.52485,False,False,True,5.09091,False
+E5_test,finqa::MSI/2006/page_61.pdf-3,MSI/2006/page_61.pdf-3,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(1451, 4134)
+ANSWER: 0.3533",1024,26,1.2485088439998435,20.824842471042405,-0.12369406968355179,0.8836501349004752,"divide(1451, 4134)",0.3533,True,"divide(1451, 4134)",0.35099,True,False,True,0.35099,True
+E5_test,finqa::ABMD/2006/page_75.pdf-1,ABMD/2006/page_75.pdf-1,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: subtract(4819, 1703), divide(#0, 1703)
+ANSWER: 1.53731",906,37,1.6828834980001375,21.986073334232064,-0.28023821115493774,0.7556037267793934,"subtract(4819, 1703), divide(#0, 1703)",1.53731,True,"subtract(1703, 1371), divide(#0, 1703)",0.19495,False,False,True,1.82971,False
+E5_test,finqa::AMAT/2013/page_18.pdf-2,AMAT/2013/page_18.pdf-2,FinQA,financial_numerical_reasoning,zero,canonical,"PROGRAM: divide(1.3, 18%)
+ANSWER: 7.22222",1024,25,1.2146075380001093,20.58278021323934,-0.14618653059005737,0.8639965263710355,"divide(1.3, 18%)",7.22222,True,"divide(18, const_100), divide(1.3, #0)",7.22222,False,True,True,7.22222,True

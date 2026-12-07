@@ -1,0 +1,50 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:11<58:11, 11.26s/it]Loading weights:   1%|          | 2/311 [00:12<26:55,  5.23s/it]Loading weights:   1%|▏         | 4/311 [00:12<10:32,  2.06s/it]Loading weights:   4%|▍         | 13/311 [00:12<02:04,  2.39it/s]Loading weights:   6%|▌         | 18/311 [00:12<01:20,  3.65it/s]Loading weights:   8%|▊         | 26/311 [00:13<00:44,  6.35it/s]Loading weights:  10%|▉         | 30/311 [00:13<00:37,  7.58it/s]Loading weights:  11%|█         | 34/311 [00:13<00:28,  9.62it/s]Loading weights:  13%|█▎        | 39/311 [00:13<00:22, 11.97it/s]Loading weights:  15%|█▌        | 48/311 [00:13<00:13, 18.82it/s]Loading weights:  17%|█▋        | 53/311 [00:13<00:11, 22.42it/s]Loading weights:  19%|█▉        | 59/311 [00:14<00:09, 27.00it/s]Loading weights:  23%|██▎       | 70/311 [00:14<00:06, 36.36it/s]Loading weights:  24%|██▍       | 76/311 [00:14<00:08, 28.44it/s]Loading weights:  26%|██▌       | 81/311 [00:14<00:08, 27.85it/s]Loading weights:  27%|██▋       | 85/311 [00:15<00:10, 22.39it/s]Loading weights:  29%|██▊       | 89/311 [00:15<00:09, 23.37it/s]Loading weights:  30%|██▉       | 92/311 [00:15<00:11, 18.91it/s]Loading weights:  31%|███       | 95/311 [00:15<00:14, 14.45it/s]Loading weights:  32%|███▏      | 98/311 [00:16<00:13, 16.07it/s]Loading weights:  33%|███▎      | 103/311 [00:16<00:10, 19.31it/s]Loading weights:  44%|████▎     | 136/311 [00:16<00:03, 55.32it/s]Loading weights:  46%|████▌     | 142/311 [00:17<00:05, 30.65it/s]Loading weights:  47%|████▋     | 146/311 [00:17<00:05, 29.31it/s]Loading weights:  48%|████▊     | 150/311 [00:18<00:11, 13.96it/s]Loading weights:  49%|████▉     | 153/311 [00:18<00:11, 14.32it/s]Loading weights:  50%|█████     | 156/311 [00:18<00:10, 14.63it/s]Loading weights:  51%|█████     | 159/311 [00:19<00:15, 10.06it/s]Loading weights:  52%|█████▏    | 161/311 [00:19<00:16,  9.17it/s]Loading weights:  53%|█████▎    | 164/311 [00:19<00:13, 10.62it/s]Loading weights:  54%|█████▎    | 167/311 [00:19<00:11, 12.49it/s]Loading weights:  54%|█████▍    | 169/311 [00:20<00:13, 10.56it/s]Loading weights:  56%|█████▋    | 175/311 [00:20<00:08, 16.14it/s]Loading weights:  58%|█████▊    | 180/311 [00:20<00:07, 17.56it/s]Loading weights:  59%|█████▉    | 183/311 [00:20<00:08, 14.87it/s]Loading weights:  62%|██████▏   | 192/311 [00:21<00:05, 21.33it/s]Loading weights:  63%|██████▎   | 195/311 [00:21<00:05, 22.50it/s]Loading weights:  64%|██████▎   | 198/311 [00:21<00:04, 23.66it/s]Loading weights:  65%|██████▍   | 201/311 [00:21<00:04, 23.60it/s]Loading weights:  66%|██████▌   | 204/311 [00:22<00:08, 11.98it/s]Loading weights:  67%|██████▋   | 209/311 [00:22<00:06, 16.76it/s]Loading weights:  68%|██████▊   | 213/311 [00:22<00:06, 15.23it/s]Loading weights:  69%|██████▉   | 216/311 [00:22<00:06, 14.67it/s]Loading weights:  73%|███████▎  | 226/311 [00:22<00:03, 27.06it/s]Loading weights:  77%|███████▋  | 240/311 [00:22<00:01, 46.21it/s]Loading weights:  80%|███████▉  | 248/311 [00:23<00:01, 48.93it/s]Loading weights:  83%|████████▎ | 259/311 [00:23<00:00, 58.12it/s]Loading weights:  86%|████████▋ | 269/311 [00:23<00:00, 66.99it/s]Loading weights:  90%|█████████ | 281/311 [00:23<00:00, 77.35it/s]Loading weights:  94%|█████████▎| 291/311 [00:23<00:00, 81.47it/s]Loading weights:  97%|█████████▋| 301/311 [00:23<00:00, 84.71it/s]Loading weights: 100%|██████████| 311/311 [00:23<00:00, 87.33it/s]Loading weights: 100%|██████████| 311/311 [00:23<00:00, 13.09it/s]
+Loaded Qwen/Qwen3-1.7B (bf16) + adapter artifacts/phase3/checkpoints/E5 | records=1147
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[25/1147] mean_logprob(last)=-0.2222
+[50/1147] mean_logprob(last)=-0.0599
+[75/1147] mean_logprob(last)=-0.0122
+[100/1147] mean_logprob(last)=-0.2001
+[125/1147] mean_logprob(last)=-0.2065
+[150/1147] mean_logprob(last)=-0.1818
+[175/1147] mean_logprob(last)=-0.0650
+[200/1147] mean_logprob(last)=-0.0631
+[225/1147] mean_logprob(last)=-0.1711
+[250/1147] mean_logprob(last)=-0.1403
+[275/1147] mean_logprob(last)=-0.1805
+[300/1147] mean_logprob(last)=-0.0262
+[325/1147] mean_logprob(last)=-0.1630
+[350/1147] mean_logprob(last)=-0.0907
+[375/1147] mean_logprob(last)=-0.0581
+[400/1147] mean_logprob(last)=-0.1166
+[425/1147] mean_logprob(last)=-0.1092
+[450/1147] mean_logprob(last)=-0.0183
+[475/1147] mean_logprob(last)=-0.1083
+[500/1147] mean_logprob(last)=-0.0003
+[525/1147] mean_logprob(last)=-0.1361
+[550/1147] mean_logprob(last)=-0.0044
+[575/1147] mean_logprob(last)=-0.0098
+[600/1147] mean_logprob(last)=-0.1761
+[625/1147] mean_logprob(last)=-0.1404
+[650/1147] mean_logprob(last)=-0.1189
+[675/1147] mean_logprob(last)=-0.1041
+[700/1147] mean_logprob(last)=-0.1081
+[725/1147] mean_logprob(last)=-0.0259
+[750/1147] mean_logprob(last)=-0.0949
+[775/1147] mean_logprob(last)=-0.1272
+[800/1147] mean_logprob(last)=-0.1291
+[825/1147] mean_logprob(last)=-0.0011
+[850/1147] mean_logprob(last)=-0.0437
+[875/1147] mean_logprob(last)=-0.1330
+[900/1147] mean_logprob(last)=-0.1757
+[925/1147] mean_logprob(last)=-0.0304
+[950/1147] mean_logprob(last)=-0.1518
+[975/1147] mean_logprob(last)=-0.0096
+[1000/1147] mean_logprob(last)=-0.1344
+[1025/1147] mean_logprob(last)=-0.1537
+[1050/1147] mean_logprob(last)=-0.1754
+[1075/1147] mean_logprob(last)=-0.1864
+[1100/1147] mean_logprob(last)=-0.1086
+[1125/1147] mean_logprob(last)=-0.1022
+[1147/1147] mean_logprob(last)=-0.0131
+Wrote artifacts/phase3_test/predictions/E5_test.csv (1147, 24)

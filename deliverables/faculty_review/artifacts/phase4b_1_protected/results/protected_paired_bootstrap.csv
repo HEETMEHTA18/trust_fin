@@ -1,0 +1,2 @@
+baseline,candidate,n_bootstrap,difference_baseline_minus_candidate,ci_low,ci_high,interpretation
+B1_prior_likelihood,I5_combined_sigmoid,1200,0.024993645606390703,0.0076252723311546755,0.04248366013071897,descriptive; requires methodology sign-off

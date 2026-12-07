@@ -1,0 +1,53 @@
+{
+  "phase": "Phase-4B.1",
+  "kind": "PROTECTED_TEST_EVALUATION",
+  "protected_test_used": true,
+  "policy_frozen_before_test": true,
+  "candidate": "I5_combined_sigmoid",
+  "n": 1147,
+  "n_valid": 1144,
+  "baseline": {
+    "method": "B1_prior_likelihood",
+    "source": "protected_test",
+    "n": 1147,
+    "n_valid": 1144,
+    "roc_auc": 0.5779186155601002,
+    "brier": 0.28601417040535376,
+    "ece10": 0.2519333178911134,
+    "aurc": 0.2570656276809038,
+    "selective_risk_80": 0.3148148148148148,
+    "coverage_80": 0.8003487358326068,
+    "accepted_80": 918
+  },
+  "candidate_metrics": {
+    "method": "I5_combined_sigmoid_frozen",
+    "source": "protected_test",
+    "n": 1147,
+    "n_valid": 1144,
+    "roc_auc": 0.6396791328352265,
+    "brier": 0.21184210016222885,
+    "ece10": 0.028158797371534774,
+    "aurc": 0.24931691564709582,
+    "selective_risk_80": 0.289760348583878,
+    "coverage_80": 0.8003487358326068,
+    "accepted_80": 918
+  },
+  "protected_engineering_gate_2pp_and_lower_aurc": true,
+  "paired_bootstrap_baseline_minus_candidate": {
+    "mean": 0.024993645606390703,
+    "ci95": [
+      0.0076252723311546755,
+      0.04248366013071897
+    ]
+  },
+  "new_superiority_claim_justified": false,
+  "claim_status": "REQUIRES_METHODOLOGY_SIGNOFF",
+  "note": "Protected result recorded. Superiority is NOT auto-claimed; a separate methodology sign-off must review this summary before any manuscript claim.",
+  "sklearn_version": "1.8.0",
+  "pinned_sklearn": "1.9.1",
+  "model_sha256": "1415ed044d15f978da1d4200b9d36637622b78adfb74902ca90b57ec37204301",
+  "freeze_manifest": "/home/heet18/Downloads/Research Papers/artifacts/phase4b_1/manifests/phase4b1_fit_only_freeze.json",
+  "generated_utc": "2026-12-07T13:57:33.510987+00:00",
+  "git_commit": "ad47f9c4c9413e0be37ea8240b61fa60d1dfdf1d",
+  "python": "3.12.3"
+}

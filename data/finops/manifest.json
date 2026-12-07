@@ -1,0 +1,54 @@
+{
+  "schema_version": "trustfin-finops-data-v1.0",
+  "generator_version": "finops-synthetic-v0.1.0",
+  "ground_truth_source": "deterministic_tools",
+  "splits": {
+    "train": {
+      "records": 900,
+      "per_task": 30,
+      "sha256": "2376c5a11cff5f32f73c16f075ffbab8400be45ea985990c2a4796446e3b2708"
+    },
+    "validation": {
+      "records": 300,
+      "per_task": 10,
+      "sha256": "0d8b44880d2d6cec4dce36dd84cae930314fc2af5948c3040fac3965befc4574"
+    },
+    "release_test": {
+      "records": 300,
+      "per_task": 10,
+      "sha256": "8aa36d0595b3d7d7f33c43443a4affd291ada997e75814186a117c90d5dd099d"
+    }
+  },
+  "task_ids": [
+    "banking.ageing_bucket",
+    "banking.bank_reconcile",
+    "banking.cheque_status",
+    "banking.credit_limit_check",
+    "bookkeeping.coa_classify",
+    "bookkeeping.cost_center_alloc",
+    "bookkeeping.currency_gain_loss",
+    "bookkeeping.journal_entry",
+    "bookkeeping.voucher_type",
+    "inventory.batch_expiry",
+    "inventory.bom_explode",
+    "inventory.fifo_valuation",
+    "inventory.order_state_next",
+    "payroll.attendance_ot",
+    "payroll.payslip_components",
+    "payroll.statutory_deductions",
+    "reporting.balance_sheet_check",
+    "reporting.budget_variance",
+    "reporting.cash_flow_indirect",
+    "reporting.pnl_summary",
+    "reporting.ratio_analysis",
+    "reporting.trial_balance",
+    "security.audit_log_validate",
+    "security.backup_policy_check",
+    "security.rbac_check",
+    "tax_in.audit_trail_check",
+    "tax_in.einvoice_fields_check",
+    "tax_in.gst_split",
+    "tax_in.tcs_collect",
+    "tax_in.tds_deduct"
+  ]
+}

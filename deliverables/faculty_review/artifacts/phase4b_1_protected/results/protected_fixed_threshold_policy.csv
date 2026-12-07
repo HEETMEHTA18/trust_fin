@@ -1,0 +1,3 @@
+method,threshold_frozen_on_fit,accepted,realized_coverage,selective_risk
+B1_prior_likelihood,0.8463585077811437,922,0.8038360941586749,0.3156182212581345
+I5_combined_sigmoid_frozen,0.6327796030180926,863,0.7523975588491717,0.28389339513325607

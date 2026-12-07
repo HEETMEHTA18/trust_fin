@@ -7,6 +7,8 @@
 PY := $(shell python3 trust_fin_extra_phase/tools/paths.py --python 2>/dev/null || echo python3)
 
 .PHONY: help test test-verbose hashes verify-hashes verify-phase4 docker-test env \
+	finops-self-test finops-test finops-data finops-eval finops-train-smoke \
+	finops-eval-adapter \
 	safety-self-test safety-test safety-data safety-offline-eval \
 	safety-train-smoke safety-eval safety-wrapper-replay
 
@@ -19,6 +21,11 @@ help:
 	@echo "  make verify-phase4  Phase-4 freeze status (10 outputs, FROZEN)"
 	@echo "  make docker-test    build + run the CPU-only test container"
 	@echo "  make env            resolved interpreter and key pinned versions"
+	@echo "  make finops-self-test  offline checks for the additive FinOps package"
+	@echo "  make finops-test    FinOps pytest suite (tools, runtime, data contract)"
+	@echo "  make finops-data    regenerate synthetic FinOps train/val/test sets"
+	@echo "  make finops-eval    score deterministic tools and router on release_test"
+	@echo "  make finops-train-smoke  tiny QLoRA pipeline check (needs CUDA GPU)"
 	@echo "  make safety-self-test  offline Phase-6 contract/data checks"
 	@echo "  make safety-test    Phase-6 safety pytest suite (offline)"
 	@echo "  make safety-data    regenerate the teacher-labelled safety splits"
@@ -45,6 +52,24 @@ verify-phase4:
 
 docker-test:
 	docker build -t trustfin-test . && docker run --rm trustfin-test
+
+finops-self-test:
+	$(PY) -m trustfin_finops.cli --self-test
+
+finops-test:
+	$(PY) -m pytest trustfin_finops/tests -q
+
+finops-data:
+	$(PY) -m trustfin_finops.cli --generate-data --force
+
+finops-eval:
+	$(PY) -m trustfin_finops.cli --evaluate
+
+finops-train-smoke:
+	$(PY) -m trustfin_finops.train --smoke
+
+finops-eval-adapter:
+	$(PY) -m trustfin_finops.cli --evaluate-adapter --limit 20
 
 safety-self-test:
 	$(PY) -m trustfin_safety.cli --self-test

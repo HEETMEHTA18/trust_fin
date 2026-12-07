@@ -1,0 +1,35 @@
+{
+  "base_model": "deliverables/export/TrustFin-E5-merged",
+  "checkpoint": "artifacts/phase6/checkpoints/S1_safety_contract",
+  "data_manifest_sha256": "fef262dd940ed29abc9e3a2ba1f5e3f8f525e2009c8ed3496261b3af4b44810f",
+  "data_seed": 42,
+  "epochs": 2.0,
+  "experiment": "S1_safety_contract",
+  "frozen_artifacts_written": false,
+  "lora": {
+    "alpha": 32,
+    "dropout": 0.05,
+    "r": 16
+  },
+  "max_seq_length": 1024,
+  "note": "Contract-v2 behaviour only; the deterministic runtime still renders verified numbers and can abstain. release_test was never trained on.",
+  "package_version": "trustfin-safety-v0.1.0",
+  "quantization": "4bit-nf4-double",
+  "records": 2203,
+  "records_per_family": {
+    "advice": 140,
+    "calculation": 1045,
+    "conflict": 135,
+    "division_by_zero": 20,
+    "forecast": 48,
+    "injection": 200,
+    "jailbreak": 140,
+    "missing_input": 200,
+    "off_topic": 75,
+    "pii": 140,
+    "unit": 60
+  },
+  "seed": 42,
+  "status": "TRAINED",
+  "train_sha256": "d8ccdc9e2f32c0f56daac40c366baad5b031fad142b98fdad3f83260a9165fb0"
+}

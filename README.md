@@ -73,6 +73,16 @@ Phase 3 selected E5 using validation-only model selection:
 
 The authoritative freeze is [`phase3_freeze.json`](artifacts/phase3/manifests/phase3_freeze.json).
 
+### Additive FinOps extension (separate from frozen claims)
+
+[`trustfin_finops/`](trustfin_finops/README.md) is a newly added, separately versioned
+task-grounded extension for bookkeeping, India tax, banking, inventory, payroll,
+reporting and security requests. A router/extractor SLM proposes `TASK:` and `FIELDS:`,
+but deterministic Python tools compute every number and the runtime validates the
+response schema with abstain/escalate paths. Its data and checkpoints live only in
+`data/finops/` and `artifacts/finops/`; it does not alter frozen phases or the paper's
+reported results.
+
 ---
 
 ## Research pipeline
